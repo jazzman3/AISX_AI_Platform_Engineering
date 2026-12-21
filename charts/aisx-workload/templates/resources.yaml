@@ -1,0 +1,7 @@
+{{- if not .Values.objects }}
+{{- fail "Supply the generated workload values.yaml" }}
+{{- end }}
+{{- range .Values.objects }}
+---
+{{ toYaml . }}
+{{- end }}

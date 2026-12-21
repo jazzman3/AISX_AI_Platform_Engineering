@@ -1,0 +1,7 @@
+# Verification — AISX AI Platform Engineering v1.0.0
+
+Executed locally: Python 3.12, FastAPI, Pydantic, PyYAML and JSON Schema. unittest: 28/28 passed (see test_results.txt). Python compilation and Bash syntax checks passed. Both fixture inputs compiled to deterministic outputs; each workload values set contains seven resource objects and passed values.schema.json validation. Compiler check matched committed fixture output. Actual HTTP Uvicorn smoke: good candidate health/ready/analysis true; bad candidate health/ready true and analysis false. Results in examples/live_demo_results.json. This establishes gate signal behavior only, not real rollback.
+
+Unavailable in workspace: Terraform, Helm, kubectl, Docker, EKS, GPU runtime and GitHub Actions. IaC, charts, bootstrap commands, controller schemas, CSI mount, IAM policy, HPA and rollback must be validated in a real target. No Terraform plan/apply, Helm render, admission, cluster scheduling, canary/blue-green rollout, real secret access, AWS resource creation, network isolation test or cloud publication was performed.
+
+CI is configured to run unit tests, Helm rendering/compare and Terraform validate with downloads in a fresh runner. Actual target security validation: EKS CNI deny test, tenant role denial, restricted admission, resources and CPU scaling, GPU allocatable and scheduling, authorized/unauthorized secret access, healthy and failed release analysis, Git revert reconciliation and load/capacity acceptance. This is a production-oriented reference, not an audited managed platform.

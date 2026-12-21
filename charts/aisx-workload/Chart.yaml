@@ -1,0 +1,6 @@
+apiVersion: v2
+name: aisx-workload
+description: Deploy deterministic AISX compiler-generated workload objects
+type: application
+version: 1.0.0
+appVersion: "1.0.0"

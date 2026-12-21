@@ -1,0 +1,8 @@
+region            = "us-east-1"
+cluster_name      = "aisx-dev"
+cluster_version   = "REPLACE_SUPPORTED_MINOR"
+operator_role_arn = "arn:aws:iam::111111111111:role/replace-operator"
+public_api_cidrs  = []
+gpu_enabled       = false
+gpu_desired       = 0
+secret_access     = {}

@@ -1,0 +1,64 @@
+apiVersion: argoproj.io/v1alpha1
+kind: AppProject
+metadata:
+  name: aisx-research-evaliq
+  namespace: argocd
+spec:
+  sourceRepos:
+  - https://github.com/OWNER/AISX_AI_Platform_Engineering
+  destinations:
+  - namespace: aisx-research-evaliq
+    server: https://kubernetes.default.svc
+  clusterResourceWhitelist: []
+  namespaceResourceWhitelist:
+  - group: ''
+    kind: Service
+  - group: ''
+    kind: ServiceAccount
+  - group: argoproj.io
+    kind: Rollout
+  - group: argoproj.io
+    kind: AnalysisTemplate
+  - group: autoscaling
+    kind: HorizontalPodAutoscaler
+  - group: policy
+    kind: PodDisruptionBudget
+  - group: secrets-store.csi.x-k8s.io
+    kind: SecretProviderClass
+  orphanedResources:
+    warn: true
+---
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: aisx-research-evaliq
+  namespace: argocd
+spec:
+  project: aisx-research-evaliq
+  source:
+    repoURL: https://github.com/OWNER/AISX_AI_Platform_Engineering
+    targetRevision: main
+    path: charts/aisx-workload
+    helm:
+      releaseName: evaliq
+      valueFiles:
+      - ../../gitops/generated/aisx-research-evaliq/values.yaml
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: aisx-research-evaliq
+  syncPolicy:
+    automated:
+      prune: false
+      selfHeal: true
+    syncOptions:
+    - RespectIgnoreDifferences=true
+  ignoreDifferences:
+  - group: argoproj.io
+    kind: Rollout
+    name: evaliq
+    jsonPointers:
+    - /spec/replicas
+  - group: ''
+    kind: Service
+    jsonPointers:
+    - /spec/selector/rollouts-pod-template-hash

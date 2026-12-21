@@ -1,0 +1,64 @@
+apiVersion: argoproj.io/v1alpha1
+kind: AppProject
+metadata:
+  name: aisx-models-inferenceiq
+  namespace: argocd
+spec:
+  sourceRepos:
+  - https://github.com/OWNER/AISX_AI_Platform_Engineering
+  destinations:
+  - namespace: aisx-models-inferenceiq
+    server: https://kubernetes.default.svc
+  clusterResourceWhitelist: []
+  namespaceResourceWhitelist:
+  - group: ''
+    kind: Service
+  - group: ''
+    kind: ServiceAccount
+  - group: argoproj.io
+    kind: Rollout
+  - group: argoproj.io
+    kind: AnalysisTemplate
+  - group: autoscaling
+    kind: HorizontalPodAutoscaler
+  - group: policy
+    kind: PodDisruptionBudget
+  - group: secrets-store.csi.x-k8s.io
+    kind: SecretProviderClass
+  orphanedResources:
+    warn: true
+---
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: aisx-models-inferenceiq
+  namespace: argocd
+spec:
+  project: aisx-models-inferenceiq
+  source:
+    repoURL: https://github.com/OWNER/AISX_AI_Platform_Engineering
+    targetRevision: main
+    path: charts/aisx-workload
+    helm:
+      releaseName: inferenceiq
+      valueFiles:
+      - ../../gitops/generated/aisx-models-inferenceiq/values.yaml
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: aisx-models-inferenceiq
+  syncPolicy:
+    automated:
+      prune: false
+      selfHeal: true
+    syncOptions:
+    - RespectIgnoreDifferences=true
+  ignoreDifferences:
+  - group: argoproj.io
+    kind: Rollout
+    name: inferenceiq
+    jsonPointers:
+    - /spec/replicas
+  - group: ''
+    kind: Service
+    jsonPointers:
+    - /spec/selector/rollouts-pod-template-hash

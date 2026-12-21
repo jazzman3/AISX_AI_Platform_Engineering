@@ -1,0 +1,35 @@
+/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+  from starlette.testclient import TestClient as TestClient  # noqa
+test_analysis_condition (test_platform.PlatformTests.test_analysis_condition) ... ok
+test_bluegreen (test_platform.PlatformTests.test_bluegreen) ... ok
+test_canary (test_platform.PlatformTests.test_canary) ... ok
+test_canary_minimum (test_platform.PlatformTests.test_canary_minimum) ... ok
+test_cpu_scheduling (test_platform.PlatformTests.test_cpu_scheduling) ... ok
+test_deny_network (test_platform.PlatformTests.test_deny_network) ... ok
+test_determinism (test_platform.PlatformTests.test_determinism) ... ok
+test_digest_required (test_platform.PlatformTests.test_digest_required) ... ok
+test_generated_match (test_platform.PlatformTests.test_generated_match) ... ok
+test_gitops_drift (test_platform.PlatformTests.test_gitops_drift) ... ok
+test_gpu_budget (test_platform.PlatformTests.test_gpu_budget) ... ok
+test_gpu_scheduling (test_platform.PlatformTests.test_gpu_scheduling) ... ok
+test_group (test_platform.PlatformTests.test_group) ... ok
+test_hpa (test_platform.PlatformTests.test_hpa) ... ok
+test_invalid_namespace (test_platform.PlatformTests.test_invalid_namespace) ... ok
+test_namespace (test_platform.PlatformTests.test_namespace) ... ok
+test_namespace_restricted (test_platform.PlatformTests.test_namespace_restricted) ... ok
+test_pod_security (test_platform.PlatformTests.test_pod_security) ... ok
+test_project_scoped (test_platform.PlatformTests.test_project_scoped) ... ok
+test_quota_surge (test_platform.PlatformTests.test_quota_surge) ... ok
+test_reader_no_secret_or_mutate (test_platform.PlatformTests.test_reader_no_secret_or_mutate) ... ok
+test_reject_extra (test_platform.PlatformTests.test_reject_extra) ... ok
+test_replica_range (test_platform.PlatformTests.test_replica_range) ... ok
+test_repo (test_platform.PlatformTests.test_repo) ... ok
+test_requests_limits (test_platform.PlatformTests.test_requests_limits) ... ok
+test_secrets_mount (test_platform.PlatformTests.test_secrets_mount) ... ok
+test_service (test_platform.PlatformTests.test_service) ... ok
+test_unapproved_secret (test_platform.PlatformTests.test_unapproved_secret) ... ok
+
+----------------------------------------------------------------------
+Ran 28 tests in 0.078s
+
+OK

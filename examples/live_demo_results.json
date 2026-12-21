@@ -1,0 +1,33 @@
+{
+  "healthy_candidate": {
+    "/": {
+      "service": "aisx-workload-demo",
+      "release": "synthetic-good"
+    },
+    "/health": {
+      "ok": true
+    },
+    "/ready": {
+      "ok": true
+    },
+    "/analysis": {
+      "ok": true
+    }
+  },
+  "unhealthy_candidate": {
+    "/": {
+      "service": "aisx-workload-demo",
+      "release": "synthetic-bad"
+    },
+    "/health": {
+      "ok": true
+    },
+    "/ready": {
+      "ok": true
+    },
+    "/analysis": {
+      "ok": false
+    }
+  },
+  "note": "HTTP analysis endpoint behavior only; no Kubernetes or rollback controller ran."
+}

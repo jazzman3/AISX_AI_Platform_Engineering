@@ -1,0 +1,141 @@
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: aisx-research-evaliq
+  labels:
+    aisx.io/tenant: research
+    pod-security.kubernetes.io/enforce: restricted
+    pod-security.kubernetes.io/audit: restricted
+    pod-security.kubernetes.io/warn: restricted
+---
+apiVersion: v1
+kind: ResourceQuota
+metadata:
+  name: workload-budget
+  namespace: aisx-research-evaliq
+spec:
+  hard:
+    pods: '18'
+    requests.cpu: 24000m
+    limits.cpu: 24000m
+    requests.memory: 16384Mi
+    limits.memory: 16384Mi
+    requests.nvidia.com/gpu: '0'
+    services: '5'
+    count/secrets: '4'
+    count/rollouts.argoproj.io: '1'
+---
+apiVersion: v1
+kind: LimitRange
+metadata:
+  name: default-bounds
+  namespace: aisx-research-evaliq
+spec:
+  limits:
+  - type: Container
+    default:
+      cpu: 1000m
+      memory: 512Mi
+    defaultRequest:
+      cpu: 250m
+      memory: 256Mi
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: default-deny
+  namespace: aisx-research-evaliq
+spec:
+  podSelector: {}
+  policyTypes:
+  - Ingress
+  - Egress
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: allow-workload
+  namespace: aisx-research-evaliq
+spec:
+  podSelector:
+    matchLabels:
+      app.kubernetes.io/name: evaliq
+      app.kubernetes.io/instance: aisx-research-evaliq
+  policyTypes:
+  - Ingress
+  - Egress
+  ingress:
+  - from:
+    - podSelector: {}
+    - namespaceSelector:
+        matchLabels:
+          kubernetes.io/metadata.name: argo-rollouts
+    ports:
+    - port: 8080
+      protocol: TCP
+  egress:
+  - to:
+    - podSelector: {}
+  - to:
+    - namespaceSelector:
+        matchLabels:
+          kubernetes.io/metadata.name: kube-system
+      podSelector:
+        matchLabels:
+          k8s-app: kube-dns
+    ports:
+    - port: 53
+      protocol: UDP
+    - port: 53
+      protocol: TCP
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata:
+  name: workload-reader
+  namespace: aisx-research-evaliq
+rules:
+- apiGroups:
+  - ''
+  resources:
+  - pods
+  - pods/log
+  - services
+  - events
+  - resourcequotas
+  - limitranges
+  verbs:
+  - get
+  - list
+  - watch
+- apiGroups:
+  - argoproj.io
+  resources:
+  - rollouts
+  - analysisruns
+  verbs:
+  - get
+  - list
+  - watch
+- apiGroups:
+  - apps
+  resources:
+  - replicasets
+  verbs:
+  - get
+  - list
+  - watch
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: workload-reader
+  namespace: aisx-research-evaliq
+subjects:
+- kind: Group
+  name: aisx:research:readers
+  apiGroup: rbac.authorization.k8s.io
+roleRef:
+  kind: Role
+  name: workload-reader
+  apiGroup: rbac.authorization.k8s.io

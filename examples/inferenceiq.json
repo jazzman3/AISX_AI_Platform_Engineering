@@ -1,0 +1,7 @@
+{
+ "tenant":"models","app":"inferenceiq","repo_url":"https://github.com/OWNER/AISX_AI_Platform_Engineering",
+ "image":"111111111111.dkr.ecr.us-east-1.amazonaws.com/aisx-inference@sha256:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+ "release":"v1.0.0","strategy":"bluegreen","min_replicas":2,"max_replicas":3,
+ "gpu":1,"cpu_request_m":1000,"cpu_limit_m":2000,"memory_request_mib":4096,"memory_limit_mib":8192,
+ "quota_cpu_m":20000,"quota_memory_mib":65536,"quota_gpu":8,"read_group":"aisx:models:readers"
+}
